@@ -16,7 +16,9 @@ register_svg_icon "id-card-clip"
 require_relative "lib/engine"
 
 after_initialize do
-  ::Discourse16aaQualifications::ConfigSeeder.seed_if_needed!
+  # Asset builds boot with SKIP_DB_AND_REDIS=1 and blank settings; seeding then would
+  # replace the saved config with the defaults, or crash if there is no database.
+  ::Discourse16aaQualifications::ConfigSeeder.seed_if_needed! unless GlobalSetting.skip_db?
 
   Discourse::Application.routes.append do
     get "/qualifications" => "discourse_16aa_qualifications/qualifications#index"
@@ -33,7 +35,7 @@ after_initialize do
     ::Discourse16aaQualifications::RosterCache.schedule_refresh!(force: force)
   end
 
-  if ::Discourse16aaQualifications::RosterCache.fetch.blank?
+  if !GlobalSetting.skip_db? && ::Discourse16aaQualifications::RosterCache.fetch.blank?
     schedule_roster_refresh.call(true)
   end
 
