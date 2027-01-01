@@ -41,7 +41,7 @@ module Discourse16aaQualifications
     end
 
     def clear!
-      plugin_store.delete(STORE_KEY)
+      plugin_store.remove(STORE_KEY)
       reset_throttle!
     end
 

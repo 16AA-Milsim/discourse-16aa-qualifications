@@ -36,7 +36,7 @@ module Discourse16aaQualifications
     end
 
     def self.clear_persisted_admin_config!
-      plugin_store.delete(ADMIN_CONFIG_STORE_KEY)
+      plugin_store.remove(ADMIN_CONFIG_STORE_KEY)
     end
 
     def self.load_from_site_settings
