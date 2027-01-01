@@ -7,4 +7,16 @@ export default class QualificationCellComponent extends Component {
 
     return extra ? `${base} ${extra}` : base;
   }
+
+  <template>
+    <td
+      class={{this.cellClass}}
+      data-background-color={{@backgroundColor}}
+      data-has-qualification={{@hasQualification}}
+    >
+      <div class="qualification-cell__content">
+        {{yield}}
+      </div>
+    </td>
+  </template>
 }
